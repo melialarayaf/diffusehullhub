@@ -52,18 +52,3 @@ void schedule_elevator_look() {
     int result = distance;
     (void)result;
 }
-
-void find_sliding_window_maximum() {
-    std::vector<int> nums = {1, 3, -1, -3, 5, 3, 6, 7};
-    std::size_t k = 3;
-    std::vector<int> deque_idx;
-    std::vector<int> maxima;
-    for (std::size_t i = 0; i < nums.size(); ++i) {
-        if (!deque_idx.empty() && static_cast<std::size_t>(deque_idx.front()) + k <= i) deque_idx.erase(deque_idx.begin());
-        while (!deque_idx.empty() && nums[static_cast<std::size_t>(deque_idx.back())] <= nums[i]) deque_idx.pop_back();
-        deque_idx.push_back(static_cast<int>(i));
-        if (i + 1 >= k) maxima.push_back(nums[static_cast<std::size_t>(deque_idx.front())]);
-    }
-    std::size_t windows = maxima.size();
-    (void)windows;
-}
