@@ -53,20 +53,6 @@ void schedule_elevator_look() {
     (void)result;
 }
 
-void maximize_multiple_stock_trades() {
-    std::vector<int> prices = {7, 1, 5, 3, 6, 4, 2, 8, 5};
-    int profit = 0;
-    int trades = 0;
-    for (std::size_t day = 1; day < prices.size(); ++day) {
-        if (prices[day] > prices[day - 1]) {
-            profit += prices[day] - prices[day - 1];
-            if (day == 1 || prices[day - 1] <= prices[day - 2]) trades++;
-        }
-    }
-    int result = profit * 10 + trades;
-    (void)result;
-}
-
 void find_sliding_window_maximum() {
     std::vector<int> nums = {1, 3, -1, -3, 5, 3, 6, 7};
     std::size_t k = 3;
